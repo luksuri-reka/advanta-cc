@@ -186,11 +186,11 @@ export default function ObservationFormPage() {
           }
         } else {
           const errorData = await response.json().catch(() => null);
-          throw new Error(errorData?.error || 'Data observasi gagal dimuat');
+          throw new Error(errorData?.error || 'Data verifikasi gagal dimuat');
         }
       } catch (error) {
         console.error('Error fetching observation:', error);
-        toast.error('Data observasi gagal dimuat');
+        toast.error('Data verifikasi gagal dimuat');
       } finally {
         setLoading(false);
         setMasterDataLoading(false);
@@ -369,9 +369,9 @@ export default function ObservationFormPage() {
         body: JSON.stringify(payload),
       });
 
-      if (!response.ok) throw new Error('Gagal menyimpan data observasi');
+      if (!response.ok) throw new Error('Gagal menyimpan data verifikasi');
 
-      toast.success('Data observasi berhasil disimpan!', { id: loadingToast });
+      toast.success('Data verifikasi berhasil disimpan!', { id: loadingToast });
 
       setTimeout(() => {
         router.push(`/admin/complaints/${id}`);
@@ -513,7 +513,7 @@ export default function ObservationFormPage() {
       const isHttp = base64Data.startsWith('http');
       const displayUrl = isBase64 || !isHttp ? base64Data : `/api/public/images?url=${btoa(base64Data)}`;
       const isVisualImage = isBase64 || (isHttp && base64Data.match(/\.(jpeg|jpg|png|gif)$/i));
-      return isVisualImage ? { src: displayUrl, alt: fileNameStr || 'Bukti Observasi', fileName: fileNameStr || src.split('/').pop() } : null;
+      return isVisualImage ? { src: displayUrl, alt: fileNameStr || 'Bukti Verifikasi', fileName: fileNameStr || src.split('/').pop() } : null;
     })
     .filter(Boolean) as LightboxImage[];
 
@@ -551,7 +551,7 @@ export default function ObservationFormPage() {
     </div>
   );
 
-  if (loading) return <div className="p-8 text-center">Memuat form observasi...</div>;
+  if (loading) return <div className="p-8 text-center">Memuat form verifikasi...</div>;
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pb-12">
@@ -576,7 +576,7 @@ export default function ObservationFormPage() {
             <div>
               <h1 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
                 <DocumentMagnifyingGlassIcon className="h-6 w-6 text-cyan-600" />
-                Formulir Observasi Lapangan
+                Formulir Verifikasi Lapangan
               </h1>
               <p className="text-sm text-gray-500 dark:text-gray-400">
                 Isi data hasil pengamatan sesuai kondisi riil di lapangan
@@ -678,12 +678,12 @@ export default function ObservationFormPage() {
           {/* SECTION 2: DATA OBSERVER */}
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
             <div className="px-6 py-4 bg-cyan-50 dark:bg-cyan-900/20 border-b border-cyan-100 dark:border-cyan-800">
-              <h2 className="font-bold text-cyan-900 dark:text-cyan-200">2. Data Pelaksana Observasi</h2>
+              <h2 className="font-bold text-cyan-900 dark:text-cyan-200">2. Data Pelaksana Verifikasi</h2>
             </div>
             <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Nama Pelaksana Observasi <span className="text-red-500">*</span>
+                  Nama Pelaksana Verifikasi <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
@@ -711,7 +711,7 @@ export default function ObservationFormPage() {
               </div>
               <div className="md:col-span-2">
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Tanggal Observasi <span className="text-red-500">*</span>
+                  Tanggal Verifikasi <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="date"
@@ -1080,7 +1080,7 @@ export default function ObservationFormPage() {
                 </div>
                 <div>
                   <h3 className="font-bold text-red-900 dark:text-red-200 mb-1">
-                    Komplain Ditolak
+                    Not Confim Product & Identity
                   </h3>
                   <p className="text-sm text-red-700 dark:text-red-300">
                     Masalah disebabkan faktor eksternal atau budidaya. Jika butuh kebijakan khusus (penggantian benih), Anda dapat mengisinya di atas.
@@ -1111,15 +1111,15 @@ export default function ObservationFormPage() {
           {/* SECTION 7: KEPUTUSAN / HASIL OBSERVASI (BARU) */}
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
             <div className="px-6 py-4 bg-blue-50 dark:bg-blue-900/20 border-b border-blue-100 dark:border-blue-800">
-              <h2 className="font-bold text-blue-900 dark:text-blue-200">7. Keputusan Hasil Observasi</h2>
+              <h2 className="font-bold text-blue-900 dark:text-blue-200">7. Keputusan Hasil Verifikasi</h2>
             </div>
             <div className="p-6">
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-                Apakah komplain ini valid dan dapat diterima? <span className="text-red-500">*</span>
+                Apakah komplain ini terkonfirmasi untuk produk dan identitasnya? <span className="text-red-500">*</span>
               </label>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* Pilihan Diterima */}
+                {/* Pilihan Confim */}
                 <label className={`relative flex items-center p-4 border rounded-xl cursor-pointer transition-all ${formData.observation_result === 'Valid'
                   ? 'border-green-500 bg-green-50 dark:bg-green-900/20 ring-1 ring-green-500'
                   : 'border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700'
@@ -1135,7 +1135,7 @@ export default function ObservationFormPage() {
                   />
                   <div className="ml-3">
                     <span className="block text-sm font-medium text-gray-900 dark:text-white">
-                      Komplain memenuhi syarat (Diterima)
+                      Confim Product &amp; Identity
                     </span>
                     <span className="block text-xs text-gray-500 dark:text-gray-400 mt-1">
                       Masalah terbukti dari benih/produk, lanjut ke proses penggantian.
@@ -1143,7 +1143,7 @@ export default function ObservationFormPage() {
                   </div>
                 </label>
 
-                {/* Pilihan Ditolak */}
+                {/* Pilihan Not Confim */}
                 <label className={`relative flex items-center p-4 border rounded-xl cursor-pointer transition-all ${formData.observation_result === 'Invalid'
                   ? 'border-red-500 bg-red-50 dark:bg-red-900/20 ring-1 ring-red-500'
                   : 'border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700'
@@ -1159,7 +1159,7 @@ export default function ObservationFormPage() {
                   />
                   <div className="ml-3">
                     <span className="block text-sm font-medium text-gray-900 dark:text-white">
-                      Komplain tidak memenuhi syarat (Ditolak)
+                      Not Confim Product &amp; Identity
                     </span>
                     <span className="block text-xs text-gray-500 dark:text-gray-400 mt-1">
                       Masalah akibat faktor eksternal/budidaya, komplain ditutup.
@@ -1183,7 +1183,7 @@ export default function ObservationFormPage() {
               disabled={submitting}
               className="px-8 py-3 bg-cyan-600 hover:bg-cyan-700 text-white font-bold rounded-xl shadow-lg shadow-cyan-500/30 transition-all disabled:opacity-50"
             >
-              {submitting ? 'Menyimpan...' : 'Simpan Hasil Observasi'}
+              {submitting ? 'Menyimpan...' : 'Simpan Hasil Verifikasi'}
             </button>
           </div>
 

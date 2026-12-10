@@ -19,24 +19,93 @@ interface SheetRow {
 }
 
 export const complaintReportLabels: Record<ComplaintReportType, string> = {
-  observation: 'Report Observasi',
+  observation: 'Report Verifikasi',
   investigation: 'Report Investigasi',
   labTesting: 'Report Lab Testing',
   approval: 'Report Approval'
 };
 
 const reportFilePrefixes: Record<ComplaintReportType, string> = {
-  observation: 'Report_Observasi',
+  observation: 'Report_Verifikasi',
   investigation: 'Report_Investigasi',
   labTesting: 'Report_Lab_Testing',
   approval: 'Report_Approval'
 };
 
 const reportSheetNames: Record<ComplaintReportType, string> = {
-  observation: 'Report Observasi',
+  observation: 'Report Verifikasi',
   investigation: 'Report Investigasi',
   labTesting: 'Report Lab Testing',
   approval: 'Report Approval'
+};
+
+// Baris ringkasan gabungan (sesuai format summary excel): tanggal & hasil
+// verifikasi, investigasi, lab testing (guard & market sampel), approval.
+interface SummaryRow {
+  'Tanggal Verifikasi': string;
+  'Hasil Verifikasi': string;
+  'Tanggal Investigasi': string;
+  'Hasil Investigasi': string;
+  'Tanggal Lab Testing': string;
+  'Hasil Lab Testing (Guard Sampel)': string;
+  'Hasil Lab Testing (Market Sampel)': string;
+  'Tanggal Approval': string;
+  'Disetujui Oleh': string;
+}
+
+const buildSummaryRow = (complaint: LooseRecord): SummaryRow[] => {
+  const observation = getFirstItem(complaint.complaint_observations) || {};
+  const investigation = getFirstItem(complaint.complaint_investigations) || {};
+  const lab = getFirstItem(complaint.complaint_lab_testing) || {};
+  const approval = complaint.approvalData || getFirstItem(complaint.complaint_approvals) || {};
+
+  const approverName = approval.approved_user?.name
+    || approval.approved_user?.full_name
+    || complaint.assignee_approval_user?.name
+    || complaint.assignee_approval_user?.full_name
+    || '-';
+
+  // Tanggal hasil lab testing: pakai tanggal hasil germinasi/vigour terakhir yang tersedia
+  const labResultDate = lab.market_germination_result_date
+    || lab.market_vigour_result_date
+    || lab.guard_germination_result_date
+    || lab.guard_vigour_result_date;
+
+  return [{
+    'Tanggal Verifikasi': formatDate(observation.observation_date),
+    'Hasil Verifikasi': observation.observation_result === 'Valid'
+      ? 'Confim Product & Identity'
+      : observation.observation_result === 'Invalid'
+        ? 'Not Confim Product & Identity'
+        : '-',
+    'Tanggal Investigasi': formatDate(investigation.investigation_date),
+    'Hasil Investigasi': investigation.is_valid === true
+      ? 'Confim'
+      : investigation.is_valid === false
+        ? 'Not Confim'
+        : 'N/A',
+    'Tanggal Lab Testing': formatDate(labResultDate),
+    'Hasil Lab Testing (Guard Sampel)': lab.guard_result ? String(lab.guard_result) : '-',
+    'Hasil Lab Testing (Market Sampel)': lab.market_result ? String(lab.market_result) : '-',
+    'Tanggal Approval': formatDate(approval.updated_at),
+    'Disetujui Oleh': approverName
+  }];
+};
+
+const appendSummarySheet = (workbook: XLSX.WorkBook, complaint: LooseRecord) => {
+  const worksheet = XLSX.utils.json_to_sheet(buildSummaryRow(complaint));
+  worksheet['!cols'] = [
+    { wch: 18 },  // Tanggal Verifikasi
+    { wch: 28 },  // Hasil Verifikasi
+    { wch: 18 },  // Tanggal Investigasi
+    { wch: 18 },  // Hasil Investigasi
+    { wch: 18 },  // Tanggal Lab Testing
+    { wch: 28 },  // Hasil Guard Sampel
+    { wch: 28 },  // Hasil Market Sampel
+    { wch: 16 },  // Tanggal Approval
+    { wch: 22 }   // Disetujui Oleh
+  ];
+  XLSX.utils.book_append_sheet(workbook, worksheet, 'Summary');
 };
 
 const formatDate = (dateString?: string | null) => {
@@ -74,7 +143,7 @@ const formatStatus = (status?: string) => {
   const labels: Record<string, string> = {
     submitted: 'Dikirim',
     acknowledged: 'Dikonfirmasi',
-    observation: 'Proses Observasi',
+    observation: 'Proses Verifikasi',
     investigation: 'Proses Investigasi & Lab Testing',
     decision: 'Menunggu Keputusan',
     pending_response: 'Menunggu Respon Customer',
@@ -204,7 +273,7 @@ const buildComplaintInfoRows = (complaint: LooseRecord): SheetRow[] => {
       ['Jenis Kasus', complaint.complaint_case_type_names]
     ]),
     ...sectionRows('Penugasan', [
-      ['Petugas Observasi', resolveAssigneeName(complaint.assignee_observasi_user, history, 'assignee_observasi')],
+      ['Petugas Verifikasi', resolveAssigneeName(complaint.assignee_observasi_user, history, 'assignee_observasi')],
       ['Petugas Investigasi 1', resolveAssigneeName(complaint.assignee_investigasi_1_user, history, 'assignee_investigasi_1')],
       ['Petugas Investigasi 2', resolveAssigneeName(complaint.assignee_investigasi_2_user, history, 'assignee_investigasi_2')],
       ['Petugas Lab Testing', resolveAssigneeName(complaint.assignee_lab_testing_user, history, 'assignee_lab_testing')],
@@ -214,10 +283,10 @@ const buildComplaintInfoRows = (complaint: LooseRecord): SheetRow[] => {
 };
 
 const buildObservationRows = (observation: LooseRecord): SheetRow[] => [
-  ...sectionRows('Petugas Observasi', [
+  ...sectionRows('Petugas Verifikasi', [
     ['Nama Observer', observation.observer_name],
     ['Posisi Observer', observation.observer_position],
-    ['Tanggal Observasi', formatDate(observation.observation_date)],
+    ['Tanggal Verifikasi', formatDate(observation.observation_date)],
     ['Terakhir Diupdate', formatDate(observation.updated_at)]
   ]),
   ...sectionRows('Data Penanaman dan Pembelian', [
@@ -244,7 +313,7 @@ const buildObservationRows = (observation: LooseRecord): SheetRow[] => [
     ['Ada Bukti Pembelian', observation.has_purchase_proof],
     ['Ada Bukti Kemasan', observation.has_packaging_evidence],
     ['Jumlah Lampiran', observation.evidence_files?.length || 0],
-    ['Hasil Observasi', observation.observation_result],
+    ['Hasil Verifikasi', observation.observation_result],
     ['Catatan Umum', observation.general_notes]
   ]),
   ...sectionRows('Usulan Penggantian', [
@@ -311,7 +380,7 @@ const buildInvestigationRows = (investigation: LooseRecord): SheetRow[] => [
     ['Kesimpulan Investigasi', investigation.investigation_conclusion],
     ['Root Cause Determination', investigation.root_cause_determination],
     ['Long Term Corrective Action', investigation.long_term_corrective_action],
-    ['Validitas', investigation.is_valid === true ? 'Valid' : investigation.is_valid === false ? 'Tidak Valid' : '-'],
+    ['Validitas', investigation.is_valid === true ? 'Confim' : investigation.is_valid === false ? 'Not Confim' : 'N/A'],
     ['Catatan Validitas', investigation.validity_notes],
     ['Jumlah Lampiran', investigation.evidence_files?.length || 0]
   ])
@@ -415,7 +484,7 @@ const appendAssignmentHistorySheet = (workbook: XLSX.WorkBook, history: LooseRec
   const rows = history.map((record, index) => ({
     No: index + 1,
     'Tanggal Penugasan': formatDate(record.assigned_at || record.created_at),
-    'Petugas Observasi': record.assignee_observasi ? '✓ Ditugaskan' : '-',
+    'Petugas Verifikasi': record.assignee_observasi ? '✓ Ditugaskan' : '-',
     'Petugas Investigasi 1': record.assignee_investigasi_1 ? '✓ Ditugaskan' : '-',
     'Petugas Investigasi 2': record.assignee_investigasi_2 ? '✓ Ditugaskan' : '-',
     'Petugas Lab Testing': record.assignee_lab_testing ? '✓ Ditugaskan' : '-',
@@ -476,6 +545,7 @@ export function exportComplaintReportToExcel({
 
   appendSheet(workbook, reportSheetNames[reportType], reportRows);
   appendEvidenceSheet(workbook, evidenceFiles);
+  appendSummarySheet(workbook, complaint);
 
   // Tambahkan sheet history penugasan di semua tipe report
   const assignmentHistory: LooseRecord[] = complaint.complaint_assignment_history || [];

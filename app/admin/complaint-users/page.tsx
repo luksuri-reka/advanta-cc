@@ -115,7 +115,7 @@ export default function ComplaintUsersPage() {
       quality_assurance: 'Quality Assurance',
       technical: 'Technical',
       management: 'Management',
-      observasi: 'Observasi',
+      observasi: 'Verifikasi',
       investigasi_1: 'Investigasi 1',
       investigasi_2: 'Investigasi 2',
       lab_testing: 'Lab Testing',
@@ -535,7 +535,7 @@ export default function ComplaintUsersPage() {
                         <option value="quality_assurance">Quality Assurance</option>
                         <option value="technical">Technical</option>
                         <option value="management">Management</option>
-                        <option value="observasi">Observasi</option>
+                        <option value="observasi">Verifikasi</option>
                         <option value="investigasi_1">Investigasi 1</option>
                         <option value="investigasi_2">Investigasi 2</option>
                         <option value="lab_testing">Lab Testing</option>

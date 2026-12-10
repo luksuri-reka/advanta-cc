@@ -93,7 +93,7 @@ export default function InvestigationFormPage() {
     investigation_conclusion: '',
     root_cause_determination: '',
     long_term_corrective_action: '',
-    is_valid: '', // string for radio: 'true' or 'false'
+    is_valid: '', // string for radio: 'true', 'false' or 'n/a'
     validity_notes: '',
 
     // Uploaded Data Array
@@ -134,7 +134,7 @@ export default function InvestigationFormPage() {
               planting_date: formatDate(result.data.planting_date),
               label_expired_date: formatDate(result.data.label_expired_date),
               purchase_date: formatDate(result.data.purchase_date),
-              is_valid: result.data.is_valid === true ? 'true' : result.data.is_valid === false ? 'false' : '',
+              is_valid: result.data.is_valid === true ? 'true' : result.data.is_valid === false ? 'false' : 'n/a',
               attachments: result.data.evidence_files || [],
             }));
           }
@@ -712,7 +712,7 @@ export default function InvestigationFormPage() {
 
               <div>
                 <label className="block text-sm font-medium mb-1">Lingkungan</label>
-                <textarea name="environment_info" value={formData.environment_info} onChange={handleChange} rows={3} className="w-full rounded-lg border p-2.5 dark:bg-gray-700" placeholder="Kondisi Curah Hujan, Tanaman sekitar sebagai pembanding, Observasi lainnya..." />
+                <textarea name="environment_info" value={formData.environment_info} onChange={handleChange} rows={3} className="w-full rounded-lg border p-2.5 dark:bg-gray-700" placeholder="Kondisi Curah Hujan, Tanaman sekitar sebagai pembanding, Verifikasi lainnya..." />
               </div>
 
               <div>
@@ -815,7 +815,7 @@ export default function InvestigationFormPage() {
                       required
                       className="w-4 h-4 text-green-600 border-gray-300 focus:ring-green-500"
                     />
-                    <span className="font-medium text-green-700 dark:text-green-400">Valid</span>
+                    <span className="font-medium text-green-700 dark:text-green-400">Confim</span>
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer">
                     <input
@@ -827,7 +827,18 @@ export default function InvestigationFormPage() {
                       required
                       className="w-4 h-4 text-red-600 border-gray-300 focus:ring-red-500"
                     />
-                    <span className="font-medium text-red-700 dark:text-red-400">Non Valid</span>
+                    <span className="font-medium text-red-700 dark:text-red-400">Not Confim</span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="is_valid"
+                      value="n/a"
+                      checked={formData.is_valid === 'n/a'}
+                      onChange={handleChange}
+                      className="w-4 h-4 text-gray-600 border-gray-300 focus:ring-gray-500"
+                    />
+                    <span className="font-medium text-gray-700 dark:text-gray-400">N/A</span>
                   </label>
                 </div>
                 <div>

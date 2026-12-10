@@ -32,7 +32,7 @@ type ViewMode = 'Count' | 'Qty';
 // --- MOCK DATA ---
 const flowData = [
   { stage: 'Confirmed', count: 120, qty: 5000 },
-  { stage: 'Observasi', count: 95, qty: 3800 },
+  { stage: 'Verifikasi', count: 95, qty: 3800 },
   { stage: 'Investigation', count: 60, qty: 2100 },
   { stage: 'Lab Test', count: 25, qty: 850 },
   { stage: 'Waiting Decision', count: 15, qty: 400 },
@@ -42,7 +42,7 @@ const flowData = [
 const statusColumns = [
   { key: 'total', label: 'Total complaint', bg: 'bg-red-200/50 text-red-800' },
   { key: 'confirmed', label: 'Confirmed', bg: 'bg-white dark:bg-slate-800' },
-  { key: 'observasi', label: 'Observasi', bg: 'bg-lime-200/40 text-lime-900' },
+  { key: 'observasi', label: 'Verifikasi', bg: 'bg-lime-200/40 text-lime-900' },
   { key: 'investigation', label: 'Investigation', bg: 'bg-purple-200/50 text-purple-900' },
   { key: 'labTest', label: 'Lab Test', bg: 'bg-cyan-200/50 text-cyan-900' },
   { key: 'waitingDecision', label: 'Waiting Decision', bg: 'bg-yellow-300/50 text-yellow-900' },
@@ -196,7 +196,7 @@ export default function ModernDashboard({ filters, sidebarFilters }: DashboardPr
 
   const chartData = [
     { name: 'Confirmed', value: computeFlowTotal('confirmed') },
-    { name: 'Observasi', value: computeFlowTotal('observasi') },
+    { name: 'Verifikasi', value: computeFlowTotal('observasi') },
     { name: 'Investigation', value: computeFlowTotal('investigation') },
     { name: 'Lab Test', value: computeFlowTotal('labTest') },
     { name: 'Waiting Decision', value: computeFlowTotal('waitingDecision') },

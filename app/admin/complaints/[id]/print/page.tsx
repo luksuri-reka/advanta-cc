@@ -3,7 +3,7 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { getProfile } from '../../../../utils/auth';
 import {
   formatReplacementDestination,
@@ -30,7 +30,7 @@ const fmtDateTime = (s?: string | null) => {
 const STATUS_LABELS: Record<string, string> = {
   submitted: 'Dikirim',
   acknowledged: 'Dikonfirmasi',
-  observation: 'Proses Observasi',
+  observation: 'Proses Verifikasi',
   investigation: 'Proses Investigasi & Lab Testing',
   decision: 'Menunggu Keputusan',
   pending_response: 'Menunggu Respon Customer',
@@ -95,6 +95,7 @@ function Badge({ label, color }: { label: string; color: string }) {
 export default function ComplaintPrintPage() {
   const params = useParams();
   const { id } = params;
+  const router = useRouter();
   const printRef = useRef<HTMLDivElement>(null);
 
   const [complaint, setComplaint] = useState<any>(null);
@@ -210,7 +211,7 @@ export default function ComplaintPrintPage() {
       <div className="no-print sticky top-0 z-50 bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between shadow-sm">
         <div className="flex items-center gap-4">
           <button
-            onClick={() => window.history.back()}
+            onClick={() => router.push(`/admin/complaints/${id}`)}
             className="text-sm text-gray-600 hover:text-gray-900 font-medium flex items-center gap-1"
           >
             ← Kembali
@@ -325,7 +326,7 @@ export default function ComplaintPrintPage() {
           {/* ══ PENUGASAN ══ */}
           <SectionHeader color="#6d28d9" title="Info Penugasan" />
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0 16px', marginBottom: '10px' }}>
-            <Field label="Petugas Observasi" value={userStr(complaint.assignee_observasi_user)} />
+            <Field label="Petugas Verifikasi" value={userStr(complaint.assignee_observasi_user)} />
             <Field label="Petugas Investigasi 1" value={userStr(complaint.assignee_investigasi_1_user)} />
             <Field label="Petugas Investigasi 2" value={userStr(complaint.assignee_investigasi_2_user)} />
             <Field label="Petugas Lab Testing" value={userStr(complaint.assignee_lab_testing_user)} />
@@ -338,16 +339,16 @@ export default function ComplaintPrintPage() {
           {/* ══ OBSERVASI ══ */}
           {obs && (
             <>
-              <SectionHeader color="#0e7490" title="Hasil Observasi Lapangan" />
+              <SectionHeader color="#0e7490" title="Hasil Verifikasi Lapangan" />
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0 16px', marginBottom: '6px' }}>
                 <Field label="Observer" value={obs.observer_name} />
                 <Field label="Jabatan" value={obs.observer_position} />
-                <Field label="Tanggal Observasi" value={fmtDate(obs.observation_date)} />
+                <Field label="Tanggal Verifikasi" value={fmtDate(obs.observation_date)} />
                 <Field label="Tanggal Tanam" value={fmtDate(obs.planting_date)} />
                 <Field label="Tgl Expired Label" value={fmtDate(obs.label_expired_date)} />
                 <Field label="Tgl Pembelian" value={fmtDate(obs.purchase_date)} />
                 <Field label="Tempat Pembelian" value={obs.purchase_place} />
-                <Field label="Hasil Observasi" value={obsSummary.statusLabel} />
+                <Field label="Hasil Verifikasi" value={obsSummary.statusLabel} />
                 <Field label="Kategori Masalah" value={obsSummary.issueCategory} />
               </div>
 
@@ -374,7 +375,7 @@ export default function ComplaintPrintPage() {
                 )}
               </div>
 
-              {obs.general_notes && <Field label="Catatan Observasi" value={obs.general_notes} wide />}
+              {obs.general_notes && <Field label="Catatan Verifikasi" value={obs.general_notes} wide />}
 
               <Divider />
             </>

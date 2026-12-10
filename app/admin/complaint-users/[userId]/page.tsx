@@ -61,7 +61,7 @@ export default function ComplaintUserDetailPage() {
       quality_assurance: 'Quality Assurance',
       technical: 'Technical',
       management: 'Management',
-      observasi: 'Observasi',
+      observasi: 'Verifikasi',
       investigasi_1: 'Investigasi 1',
       investigasi_2: 'Investigasi 2',
       lab_tasting: 'Lab Tasting',

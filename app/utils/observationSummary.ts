@@ -140,7 +140,7 @@ export function generateObservationSummary(data: ObservationData | null): Observ
   if (!data || !data.observation_result) {
     return {
       status: 'Pending',
-      statusLabel: 'Menunggu Observasi',
+      statusLabel: 'Menunggu Verifikasi',
       statusColor: 'yellow',
       badgeColor: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300',
       observerName: 'Belum ditentukan',
@@ -156,20 +156,20 @@ export function generateObservationSummary(data: ObservationData | null): Observ
       daysSincePlanting: null,
       isExpired: false,
       shortSummary: 'Menunggu hasil observasi lapangan',
-      detailedSummary: 'Observasi lapangan belum dilakukan. Menunggu kunjungan tim lapangan untuk verifikasi komplain.'
+      detailedSummary: 'Verifikasi lapangan belum dilakukan. Menunggu kunjungan tim lapangan untuk verifikasi komplain.'
     };
   }
 
   const status = data.observation_result as 'Valid' | 'Invalid';
   
   const statusConfig = {
-    Valid: { 
-      label: 'Komplain Diterima', 
+    Valid: {
+      label: 'Confim Product & Identity',
       color: 'green',
       badgeColor: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300'
     },
-    Invalid: { 
-      label: 'Komplain Ditolak', 
+    Invalid: {
+      label: 'Not Confim Product & Identity',
       color: 'red',
       badgeColor: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300'
     }
@@ -249,7 +249,7 @@ export function generateObservationSummary(data: ObservationData | null): Observ
 
   // Detailed Summary
     const parts: string[] = [];
-    parts.push(`Observasi dilakukan oleh ${data.observer_name || 'Observer'} (${data.observer_position || '-'}) pada ${formatDate(data.observation_date)}.`);
+    parts.push(`Verifikasi dilakukan oleh ${data.observer_name || 'Observer'} (${data.observer_position || '-'}) pada ${formatDate(data.observation_date)}.`);
 
     if (totalIssuesFound > 0) {
     parts.push(`\n**Kategori Masalah:** ${issueCategory}`);

@@ -44,7 +44,7 @@ export default function ObservationSummaryCard({ data }: { data: ObservationData
                         <p className="font-medium text-gray-900 dark:text-white">{summary.observerName}</p>
                     </div>
                     <div>
-                        <p className="text-gray-500 dark:text-gray-400">Tanggal Observasi</p>
+                        <p className="text-gray-500 dark:text-gray-400">Tanggal Verifikasi</p>
                         <p className="font-medium text-gray-900 dark:text-white">{summary.observationDate}</p>
                     </div>
                     {summary.totalIssuesFound > 0 && (

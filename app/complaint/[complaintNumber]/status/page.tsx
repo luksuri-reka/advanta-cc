@@ -76,7 +76,7 @@ const getStatusTimeline = (currentStatus: string) => {
   const timeline = [
     { status: 'submitted', label: 'Dikirim', icon: '📝' },
     { status: 'acknowledged', label: 'Dikonfirmasi', icon: '✅' },
-    { status: 'observation', label: 'Observasi', icon: '👀' },
+    { status: 'observation', label: 'Verifikasi', icon: '👀' },
     { status: 'investigation', label: 'Investigasi', icon: '🔬' },
     { status: 'decision', label: 'Keputusan', icon: '⚖️' },
     { status: 'pending_response', label: 'Menunggu Respons', icon: '⏳' },
@@ -105,7 +105,7 @@ const getStatusLabel = (status: string) => {
   const labels: Record<string, string> = {
     submitted: 'Dikirim',
     acknowledged: 'Dikonfirmasi',
-    observation: 'Proses Observasi',
+    observation: 'Proses Verifikasi',
     investigation: 'Proses Investigasi & Lab',
     investigating: 'Proses Investigasi',
     decision: 'Menunggu Keputusan',

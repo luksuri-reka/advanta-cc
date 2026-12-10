@@ -374,17 +374,17 @@ function QuickActions({ complaint, userId, user, onStatusChange, approvalData, o
               >
                 <CheckCircleIcon className="h-8 w-8 text-amber-600 dark:text-amber-400" />
                 <span className="text-sm font-bold text-amber-900 dark:text-amber-200">Direct Replacement (Ganti Langsung)</span>
-                <span className="text-xs text-amber-700 dark:text-amber-300 text-center">Tentukan usulan penggantian benih tanpa observasi</span>
+                <span className="text-xs text-amber-700 dark:text-amber-300 text-center">Tentukan usulan penggantian benih tanpa verifikasi</span>
               </button>
 
               <button
-                onClick={() => handleQuickStatus('observation', 'Tim kami telah memulai proses observasi lapangan untuk memverifikasi komplain Anda.')}
+                onClick={() => handleQuickStatus('observation', 'Tim kami telah memulai proses verifikasi lapangan untuk komplain Anda.')}
                 disabled={updating}
                 className="col-span-1 sm:col-span-2 flex flex-col items-center gap-2 p-4 bg-cyan-100 dark:bg-cyan-900/40 rounded-xl hover:bg-cyan-200 dark:hover:bg-cyan-800/60 transition-colors disabled:opacity-50 border border-cyan-200 dark:border-cyan-800"
               >
                 <DocumentMagnifyingGlassIcon className="h-8 w-8 text-cyan-600 dark:text-cyan-400" />
-                <span className="text-sm font-bold text-cyan-900 dark:text-cyan-200">Mulai Observasi Lapangan</span>
-                <span className="text-xs text-cyan-700 dark:text-cyan-300 text-center">Lakukan verifikasi dan observasi terlebih dahulu</span>
+                <span className="text-sm font-bold text-cyan-900 dark:text-cyan-200">Mulai Verifikasi Lapangan</span>
+                <span className="text-xs text-cyan-700 dark:text-cyan-300 text-center">Lakukan verifikasi lapangan terlebih dahulu</span>
               </button>
             </>
           )}
@@ -402,8 +402,8 @@ function QuickActions({ complaint, userId, user, onStatusChange, approvalData, o
                 <ClipboardDocumentCheckIcon className="h-6 w-6" />
                 <span className="font-bold text-lg">
                   {complaint.complaint_observations && complaint.complaint_observations.length > 0
-                    ? 'Lihat / Edit Hasil Observasi'
-                    : 'Isi Laporan Observasi Lapangan'
+                    ? 'Lihat / Edit Hasil Verifikasi'
+                    : 'Isi Laporan Verifikasi Lapangan'
                   }
                 </span>
               </Link>
@@ -1492,7 +1492,7 @@ export default function ComplaintDetailPage() {
     const labels: Record<string, string> = {
       submitted: 'Dikirim',
       acknowledged: 'Dikonfirmasi',
-      observation: 'Proses Observasi',
+      observation: 'Proses Verifikasi',
       investigation: 'Proses Investigasi & Lab Testing',
       decision: 'Menunggu Keputusan',
       pending_response: 'Menunggu Respon Customer',
@@ -1687,7 +1687,7 @@ export default function ComplaintDetailPage() {
                 {complaint.complaint_observations[0].evidence_files && complaint.complaint_observations[0].evidence_files.length > 0 && (() => {
                   const obsImages: LightboxImage[] = complaint.complaint_observations[0].evidence_files
                     .map((src: string, idx: number) => {
-                      let fileNameStr = `File Observasi ${idx + 1}`;
+                      let fileNameStr = `File Verifikasi ${idx + 1}`;
                       let base64Data = src;
                       if (src.includes('|')) {
                         const sep = src.indexOf('|');
@@ -1706,12 +1706,12 @@ export default function ComplaintDetailPage() {
                     <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
                       <dt className="text-sm font-medium text-cyan-600 dark:text-cyan-400 flex items-center gap-2 mb-4">
                         <DocumentTextIcon className="w-5 h-5 text-cyan-500" />
-                        Dokumentasi Observasi
+                        Dokumentasi Verifikasi
                         <span className="ml-auto text-xs text-gray-400 font-normal">Klik gambar untuk preview</span>
                       </dt>
                       <dd className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                         {complaint.complaint_observations[0].evidence_files.map((src: string, index: number) => {
-                          let fileNameStr = `File Observasi ${index + 1}`;
+                          let fileNameStr = `File Verifikasi ${index + 1}`;
                           let base64Data = src;
                           if (src.includes('|')) {
                             const sep = src.indexOf('|');
@@ -2704,7 +2704,7 @@ export default function ComplaintDetailPage() {
                       <div className="flex items-center gap-3">
                         <UserIcon className="h-8 w-8 text-cyan-500 dark:text-cyan-400" />
                         <div>
-                          <dt className="text-xs font-medium text-gray-500 dark:text-gray-400">Tim Observasi</dt>
+                          <dt className="text-xs font-medium text-gray-500 dark:text-gray-400">Tim Verifikasi</dt>
                           <dd className="text-sm font-semibold text-gray-900 dark:text-white">{formatUserDisplay(complaint.assignee_observasi_user)}</dd>
                         </div>
                       </div>
@@ -2712,7 +2712,7 @@ export default function ComplaintDetailPage() {
                       <div className="flex items-center gap-3">
                         <UserIcon className="h-8 w-8 text-gray-300 dark:text-gray-600" />
                         <div>
-                          <dt className="text-xs font-medium text-gray-500 dark:text-gray-400">Tim Observasi</dt>
+                          <dt className="text-xs font-medium text-gray-500 dark:text-gray-400">Tim Verifikasi</dt>
                           <dd className="text-sm font-semibold text-gray-400 dark:text-gray-500 italic">Belum Ditugaskan</dd>
                         </div>
                       </div>
@@ -2862,14 +2862,14 @@ export default function ComplaintDetailPage() {
               {/* Observasi Dropdown */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Petugas Observasi
+                  Petugas Verifikasi
                 </label>
                 <select
                   value={assigneeObservasi}
                   onChange={(e) => setAssigneeObservasi(e.target.value)}
                   className="mt-1 w-full rounded-xl border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-purple-500 focus:border-purple-500 text-base px-4 py-3"
                 >
-                  <option value="">-- Pilih Petugas Observasi --</option>
+                  <option value="">-- Pilih Petugas Verifikasi --</option>
                   {adminUsers
                     .filter(admin => admin.department === 'observasi' || admin.department === 'admin')
                     .map((admin) => (

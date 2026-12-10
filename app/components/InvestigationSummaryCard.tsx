@@ -32,7 +32,7 @@ export default function InvestigationSummaryCard({ data }: { data: any | null })
 
     const isValid = data.is_valid;
     const statusColor = isValid === true ? 'emerald' : isValid === false ? 'red' : 'gray';
-    const statusLabel = isValid === true ? 'Investigasi Valid' : isValid === false ? 'Investigasi Tidak Valid' : 'Menunggu Keputusan';
+    const statusLabel = isValid === true ? 'Confim' : isValid === false ? 'Not Confim' : 'N/A';
     const StatusIcon = isValid === true ? CheckCircleIcon : isValid === false ? XCircleIcon : ClockIcon;
 
     const colors = colorMaps[statusColor];

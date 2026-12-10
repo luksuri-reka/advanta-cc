@@ -89,7 +89,7 @@ Layanan Customer Care`;
       const statusLabels: Record<string, string> = {
         submitted: 'Dikirim',
         acknowledged: 'Dikonfirmasi',
-        observation: 'Proses Observasi',
+        observation: 'Proses Verifikasi',
         investigation: 'Proses Investigasi & Lab Testing',
         decision: 'Menunggu Keputusan',
         pending_response: 'Menunggu Respons Anda',
@@ -111,7 +111,7 @@ Layanan Customer Care`;
       const statusMessages: Record<string, string> = {
         pending_response: 'Kami membutuhkan informasi tambahan dari Anda. Mohon cek pesan terbaru di portal komplain.',
         resolved: 'Komplain Anda telah diselesaikan. Terima kasih atas kesabaran Anda!',
-        observation: 'Tim kami sedang melakukan observasi terhadap produk yang Anda laporkan.',
+        observation: 'Tim kami sedang melakukan verifikasi terhadap produk yang Anda laporkan.',
         investigation: 'Produk sedang dalam proses investigasi mendalam dan lab testing.',
         decision: 'Tim kami sedang menentukan solusi terbaik untuk masalah Anda.',
         acknowledged: 'Tim kami telah menerima dan mengkonfirmasi komplain Anda.',

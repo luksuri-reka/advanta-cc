@@ -368,7 +368,7 @@ export default function AdminComplaintsPage() {
     const labels: Record<string, string> = {
       submitted: 'Dikirim',
       acknowledged: 'Dikonfirmasi',
-      observation: 'Observasi',
+      observation: 'Verifikasi',
       investigation: 'Investigasi',
       investigating: 'Investigasi',
       decision: 'Keputusan',
@@ -642,7 +642,7 @@ export default function AdminComplaintsPage() {
                 <option value="">Semua Status</option>
                 <option value="submitted">Dikirim</option>
                 <option value="acknowledged">Dikonfirmasi</option>
-                <option value="observation">Observasi</option>
+                <option value="observation">Verifikasi</option>
                 <option value="investigation">Investigasi</option>
                 <option value="decision">Keputusan</option>
                 <option value="pending_response">Menunggu Respons</option>
